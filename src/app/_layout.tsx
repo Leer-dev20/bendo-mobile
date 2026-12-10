@@ -9,6 +9,7 @@ import {
   Poppins_800ExtraBold,
 } from '@expo-google-fonts/poppins';
 import { AuthProvider, useAuth } from '@/context/auth';
+import { CartProvider } from '@/context/cart';
 import { colors } from '@/constants/brand';
 
 function RootNavigator() {
@@ -25,7 +26,11 @@ function RootNavigator() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!user}>
-        <Stack.Screen name="(app)" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="restaurant/[slug]" />
+        <Stack.Screen name="panier" />
+        <Stack.Screen name="checkout" />
+        <Stack.Screen name="commande/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" />
@@ -47,7 +52,9 @@ export default function RootLayout() {
 
   return (
     <AuthProvider>
-      <RootNavigator />
+      <CartProvider>
+        <RootNavigator />
+      </CartProvider>
     </AuthProvider>
   );
 }

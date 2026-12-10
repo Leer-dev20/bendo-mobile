@@ -1,8 +1,10 @@
-import { Tabs } from 'expo-router';
+import { Tabs, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts } from '@/constants/brand';
 
 export default function AppLayout() {
+  const pathname = usePathname();
+
   return (
     <Tabs
       screenOptions={{
@@ -17,24 +19,30 @@ export default function AppLayout() {
         name="index"
         options={{
           title: 'Accueil',
-          tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={typeof color === 'string' ? color : undefined} />,
         }}
       />
       <Tabs.Screen
         name="restaurants"
         options={{
           title: 'Restos',
-          tabBarIcon: ({ color, size }) => <Ionicons name="restaurant-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="restaurant-outline" size={size} color={typeof color === 'string' ? color : undefined} />,
+        }}
+      />
+      <Tabs.Screen
+        name="commandes"
+        options={{
+          title: 'Commandes',
+          tabBarIcon: ({ color, size }) => <Ionicons name="receipt-outline" size={size} color={typeof color === 'string' ? color : undefined} />,
         }}
       />
       <Tabs.Screen
         name="profil"
         options={{
           title: 'Profil',
-          tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={typeof color === 'string' ? color : undefined} />,
         }}
       />
-      <Tabs.Screen name="restaurant/[slug]" options={{ href: null }} />
     </Tabs>
   );
 }

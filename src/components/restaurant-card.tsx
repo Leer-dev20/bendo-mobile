@@ -4,9 +4,16 @@ import type { Restaurant } from '@/lib/types';
 import { colors, fonts } from '@/constants/brand';
 
 export function RestaurantCard({ restaurant, width }: { restaurant: Restaurant; width?: number }) {
+  const open = () => {
+    router.push({
+      pathname: '/restaurant/[slug]',
+      params: { slug: restaurant.slug },
+    });
+  };
+
   return (
     <Pressable
-      onPress={() => router.push({ pathname: '/restaurant/[slug]', params: { slug: restaurant.slug } })}
+      onPress={open}
       style={[styles.card, width ? { width } : null]}
       accessibilityRole="button"
       accessibilityLabel={`Ouvrir ${restaurant.name}`}
