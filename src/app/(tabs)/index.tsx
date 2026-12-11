@@ -32,11 +32,11 @@ export default function HomeScreen() {
           <Text style={styles.serviceTitle}>Resto</Text>
           <Text style={[styles.serviceBadge, styles.badgeOk]}>Disponible</Text>
         </Pressable>
-        <View style={styles.service}>
-          <View style={[styles.serviceIcon, styles.iconOff]}><Ionicons name="cube" size={20} color={colors.muted} /></View>
+        <Pressable style={styles.service} onPress={() => router.push('/colis/nouveau')} accessibilityRole="button">
+          <View style={styles.serviceIcon}><Ionicons name="cube" size={20} color={colors.white} /></View>
           <Text style={styles.serviceTitle}>Colis</Text>
-          <Text style={[styles.serviceBadge, styles.badgeSoon]}>Bientôt</Text>
-        </View>
+          <Text style={[styles.serviceBadge, styles.badgeOk]}>Disponible</Text>
+        </Pressable>
         <View style={styles.service}>
           <View style={[styles.serviceIcon, styles.iconOff]}><Ionicons name="airplane" size={20} color={colors.muted} /></View>
           <Text style={styles.serviceTitle}>GP</Text>

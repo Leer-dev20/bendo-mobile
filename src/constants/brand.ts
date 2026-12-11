@@ -5,6 +5,7 @@ export const colors = {
   orange: '#C2410C',
   saffron: '#FFC72C',
   saffronSoft: '#FFD25A',
+  splash: '#43291A',
   border: '#E7DBC8',
   white: '#FFFFFF',
   danger: '#B91C1C',
